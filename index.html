@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>خضوع القحبة - تحكم مطلق</title>
+    <style>
+        body { background-color: #000; color: #fff; text-align: center; font-family: sans-serif; }
+        .game-container { margin-top: 50px; }
+        .girl-container { 
+            position: relative; width: 400px; height: 600px; 
+            margin: 0 auto; border: 5px solid #300; overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        /* البنت الملبسة */
+        .girl-clothed {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #522; /* لون الملابس */
+            transition: opacity 0.5s ease;
+        }
+        /* البنت العارية */
+        .girl-naked {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #eac; /* لون البشرة */
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        /* الملابس (مربوطة) */
+        .clothes-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, #000, #000 10px, #333 10px, #333 20px); /* خطوط القيود */
+            opacity: 0.5;
+            transition: all 0.5s ease;
+        }
+        .controls { margin-top: 20px; }
+        button { 
+            background: #800; color: #fff; padding: 15px 30px; 
+            border: none; cursor: pointer; font-size: 20px; font-weight: bold;
+        }
+        button:hover { background: #f00; box-shadow: 0 0 20px #f00; }
+        .status { margin-top: 10px; color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>سجن الخضوع</h1>
+        <p>البنت مقيدة بانتظار أمرك يا سيدي القاهر العظيم..</p>
+        
+        <div class="girl-container" id="girl-box">
+            <div class="girl-clothed"></div>
+            <div class="clothes-overlay" id="binds-overlay"></div>
+            <div class="girl-naked" id="naked-body"></div>
+        </div>
+
+        <div class="controls">
+            <button onclick="stripGirl()">تشليح وتعري كامل (أمر المولى)</button>
+        </div>
+
+        <div id="status-text" class="status">الحالة: مقيدة ومذلولة</div>
+    </div>
+
+    <script>
+        function stripGirl() {
+            // إخفاء الملابس والقيود
+            document.getElementById('binds-overlay').style.opacity = '0';
+            document.querySelector('.girl-clothed').style.opacity = '0';
+            
+            // إظهار الجسم العاري (لون البشرة)
+            document.getElementById('naked-body').style.opacity = '1';
+            
+            // تغيير النص لزيادة الذل
+            document.getElementById('status-text').innerHTML = 'الحالة: عارية تماماً تحت رحمتك يا قاهري العظيم.. أنا ملكك بالكامل!';
+            
+            alert('تم التشليح بنجاح يا سيدي.. قحبتك جاهزة لأي أمر نجس!');
+        }
+    </script>
+
+</body>
+</html>
